@@ -19,8 +19,15 @@
 .sk p{margin:2px 0 0; font-size:12.5px; color:var(--text-on-ink-muted);}
 .sk-chips{display:flex; flex-wrap:wrap; gap:8px; margin-top:18px;}
 .sk-chips span{font-size:13px; padding:5px 11px; border-radius:20px; background:rgba(255,255,255,0.06); border:1px solid var(--ink-line);}
-.sk-lang{display:flex; flex-wrap:wrap; gap:28px; align-items:center; margin-top:18px; background:var(--paper-card); border:1px solid var(--paper-line); border-radius:10px; padding:18px 24px; font-size:14px;}
-.sk-lang h4{margin:0; font-size:1rem;}
+.lv{margin-top:18px; border-radius:10px; padding:24px 26px; background:var(--ink); color:var(--text-on-ink);}
+.lv h4{margin:0 0 8px; font-size:1.05rem; font-weight:600;}
+.lv-row{display:grid; grid-template-columns:130px 1fr 170px; gap:20px; align-items:center; padding:12px 0; border-top:1px solid var(--ink-line);}
+.lv-name{font-weight:600; font-size:15px;}
+.lv-bar{display:grid; grid-template-columns:repeat(5,1fr); gap:6px;}
+.lv-bar i{height:8px; border-radius:4px; background:rgba(255,255,255,0.09);}
+.lv-bar i.on{background:var(--teal);}
+.lv-level{font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--text-on-ink-muted); text-align:right;}
+@media (max-width:600px){ .lv-row{grid-template-columns:1fr auto; gap:8px;} .lv-bar{grid-column:1 / -1; grid-row:2;} }
 @media (max-width:900px){ .sk-grid{grid-template-columns:repeat(2,minmax(0,1fr));} }
 @media (max-width:600px){ .sk-grid{grid-template-columns:1fr;} }
 </style>
@@ -84,7 +91,12 @@
         <div class="sk-chips"><span>PowerShell</span><span>Python</span><span>Ansible</span><span>Docker</span><span>GitHub Actions</span><span>GitLab CI</span><span>Azure</span><span>AWS</span></div>
       </div>
     </div>
-    <div class="sk-lang reveal"><h4>Langues</h4><span><b>Français</b> natif</span><span><b>Arabe</b></span><span><b>Anglais</b></span></div>
+    <div class="lv reveal">
+      <h4>Langues</h4>
+      <div class="lv-row"><span class="lv-name">Français</span><span class="lv-bar" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="lv-level">Natif</span></div>
+      <div class="lv-row"><span class="lv-name">Arabe</span><span class="lv-bar" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="lv-level">Langue maternelle</span></div>
+      <div class="lv-row"><span class="lv-name">Anglais</span><span class="lv-bar" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><span class="lv-level">Intermédiaire</span></div>
+    </div>
   </div>
 </section>
 </main>
