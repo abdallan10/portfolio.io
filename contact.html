@@ -8,6 +8,36 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<style>
+body{min-height:100vh; display:flex; flex-direction:column;}
+main{flex:1;}
+footer{padding-bottom:28px;}
+footer .foot-bottom{padding-top:28px !important;}
+.cc-grid{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px;}
+.cc{position:relative; overflow:hidden; display:flex; flex-direction:column; gap:6px; padding:26px; border-radius:12px; background:var(--ink); color:var(--text-on-ink); text-decoration:none; border:1px solid var(--ink-line); transition:transform .25s ease, border-color .25s ease, box-shadow .25s ease;}
+.cc.wide{grid-column:1 / -1; background:radial-gradient(ellipse at 100% 0%, rgba(201,122,59,0.28), transparent 60%), var(--ink);}
+.cc:hover, .cc:focus-visible{transform:translateY(-5px); border-color:var(--teal); box-shadow:0 22px 34px -20px rgba(0,0,0,0.55);}
+.cc::after{content:""; position:absolute; top:0; bottom:0; width:60px; left:-90px; transform:skewX(-20deg); background:linear-gradient(90deg,transparent,rgba(255,255,255,0.09),transparent); transition:left .6s ease;}
+.cc:hover::after{left:110%;}
+.cc-ic{display:flex; align-items:center; justify-content:center; width:46px; height:46px; border-radius:10px; margin-bottom:12px; color:var(--teal); background:rgba(62,143,143,0.15); transition:transform .25s ease;}
+.cc.wide .cc-ic{color:var(--copper); background:rgba(201,122,59,0.15);}
+.cc:hover .cc-ic{transform:rotate(-8deg) scale(1.08);}
+.cc-label{font-family:'IBM Plex Mono', monospace; font-size:11px; text-transform:uppercase; letter-spacing:0.12em; color:var(--text-on-ink-muted);}
+.cc-value{font-size:17px; font-weight:600; overflow-wrap:anywhere;}
+.cc-cta{margin-top:10px; font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--teal);}
+.cc-arrow{display:inline-block; transition:transform .25s ease;}
+.cc:hover .cc-arrow{transform:translateX(6px);}
+.cc-bar{display:flex; flex-wrap:wrap; align-items:center; gap:14px 30px; margin-top:18px; padding:18px 24px; border-radius:12px; background:var(--paper-card); border:1px solid var(--paper-line); font-size:14px;}
+.cc-status{display:flex; align-items:center; gap:10px; font-weight:600;}
+.cc-status i{width:9px; height:9px; border-radius:50%; background:var(--teal);}
+.cc-copy{margin-left:auto; font-family:'IBM Plex Mono', monospace; font-size:12.5px; padding:10px 16px; border:0; border-radius:6px; background:var(--copper); color:#fff; cursor:pointer;}
+@media (prefers-reduced-motion: no-preference){
+  .cc.anim.vu{animation-duration:.8s;}
+  .cc-status i{animation:vert 1.8s ease-out infinite;}
+  @keyframes vert{0%{box-shadow:0 0 0 0 rgba(62,143,143,0.6);} 100%{box-shadow:0 0 0 10px rgba(62,143,143,0);}}
+}
+@media (max-width:760px){ .cc-grid{grid-template-columns:1fr;} .cc.wide{grid-column:auto;} .cc-copy{margin-left:0;} }
+</style>
 </head>
 <body>
 
@@ -43,39 +73,37 @@
 <main>
 <section>
   <div class="wrap">
-    <div class="project reveal" style="padding:0; background:transparent;">
-      <div class="contact-card">
-        <div class="contact-grid">
-          <div>
-            <div class="contact-field">Email</div>
-            <div class="contact-value"><a href="mailto:abdallahnasr162@gmail.com" style="color:var(--copper); text-decoration:none;">abdallahnasr162@gmail.com</a></div>
-          </div>
-          <div>
-            <div class="contact-field">Téléphone</div>
-            <div class="contact-value"><a href="tel:0660326772" style="color:var(--text-on-ink); text-decoration:none;">06 60 32 67 72</a></div>
-          </div>
-          <div>
-            <div class="contact-field">LinkedIn</div>
-            <div class="contact-value"><a href="https://www.linkedin.com/in/abdallah-nasr-a91b28177" target="_blank" rel="noopener" style="color:var(--teal); text-decoration:none;">linkedin.com/in/abdallah-nasr</a></div>
-          </div>
-           <div>
-            <div class="contact-field">TryHackMe</div>
-            <div class="contact-value"><a href="https://tryhackme.com/p/abdalla10" target="_blank" rel="noopener" style="color:var(--teal); text-decoration:none;">tryhackme.com/p/abdalla10</a></div>
-          </div>
-          <div>
-            <div class="contact-field">GitHub</div>
-            <div class="contact-value"><a href="https://github.com/abdallan10" target="_blank" rel="noopener" style="color:var(--teal); text-decoration:none;">github.com/abdallan10</a></div>
-          </div>
-          <div>
-            <div class="contact-field">Localisation</div>
-            <div class="contact-value">Paris, France</div>
-          </div>
-          <div>
-            <div class="contact-field">Permis</div>
-            <div class="contact-value">Permis B</div>
-          </div>
-        </div>
-      </div>
+    <div class="cc-grid reveal">
+      <a class="cc wide" href="mailto:abdallahnasr162@gmail.com">
+        <span class="cc-ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>
+        <span class="cc-label">Email</span>
+        <span class="cc-value">abdallahnasr162@gmail.com</span>
+        <span class="cc-cta">Écrire un mail <span class="cc-arrow">→</span></span>
+      </a>
+      <a class="cc" href="https://www.linkedin.com/in/abdallah-nasr-a91b28177" target="_blank" rel="noopener">
+        <span class="cc-ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 11v6M8 7.5h.01M12 17v-6M12 13.5a2.5 2.5 0 0 1 5 0V17"/></svg></span>
+        <span class="cc-label">LinkedIn</span>
+        <span class="cc-value">abdallah-nasr</span>
+        <span class="cc-cta">Voir le profil <span class="cc-arrow">→</span></span>
+      </a>
+      <a class="cc" href="https://github.com/abdallan10" target="_blank" rel="noopener">
+        <span class="cc-ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8l-5 4 5 4M16 8l5 4-5 4M14 5l-4 14"/></svg></span>
+        <span class="cc-label">GitHub</span>
+        <span class="cc-value">abdallan10</span>
+        <span class="cc-cta">Voir le code <span class="cc-arrow">→</span></span>
+      </a>
+      <a class="cc" href="https://tryhackme.com/p/abdalla10" target="_blank" rel="noopener">
+        <span class="cc-ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M13 15h4"/></svg></span>
+        <span class="cc-label">TryHackMe</span>
+        <span class="cc-value">abdalla10</span>
+        <span class="cc-cta">Voir le profil <span class="cc-arrow">→</span></span>
+      </a>
+    </div>
+    <div class="cc-bar reveal">
+      <span class="cc-status"><i></i>En alternance chez Fides Solutions</span>
+      <span>Paris et Île-de-France</span>
+      <span>Permis B</span>
+      <button type="button" class="cc-copy">Copier mon email</button>
     </div>
   </div>
 </section>
@@ -91,5 +119,13 @@
 </footer>
 
 <script src="common.js"></script>
+<script>
+document.querySelector('.cc-copy').addEventListener('click', async (e) => {
+  const b = e.currentTarget;
+  try { await navigator.clipboard.writeText('abdallahnasr162@gmail.com'); b.textContent = 'Email copié ✓'; }
+  catch { b.textContent = 'Copie impossible'; }
+  setTimeout(() => { b.textContent = 'Copier mon email'; }, 2000);
+});
+</script>
 </body>
 </html>

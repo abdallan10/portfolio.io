@@ -15,7 +15,7 @@ document.addEventListener('DOMContentLoaded', () => {
 document.addEventListener('DOMContentLoaded', () => {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-  const cibles = document.querySelectorAll('.sec-head, .exp-card, .exp-card li, .stage-card, .tl-item, .project-highlight, .stack-pill, .quick-card, .sk, .lv-row, .ct, .ct-hero, .contact-grid > div, .contact-pill, .fm');
+  const cibles = document.querySelectorAll('.sec-head, .exp-card, .exp-card li, .stage-card, .tl-item, .project-highlight, .stack-pill, .quick-card, .sk, .lv-row, .ct, .ct-hero, .contact-grid > div, .contact-pill, .fm, .cc');
   const vue = new IntersectionObserver((entries) => {
     entries.filter((e) => e.isIntersecting).forEach((e, i) => {
       e.target.style.animationDelay = Math.min(i * 70, 600) + 'ms';
