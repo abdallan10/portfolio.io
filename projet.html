@@ -35,13 +35,51 @@
 <div class="page-head">
   <div class="wrap">
     <div class="eyebrow">Projets</div>
-    <h1>Syslog (centralisation des logs) &amp; Toolbox de pentest</h1>
+    <h1>Projets en entreprise et à l'école</h1>
   </div>
 </div>
 
 <main>
 <section>
   <div class="wrap">
+    <div class="project reveal" id="fides" style="margin-bottom:26px;">
+      <div class="project-head">
+        <div>
+          <h3>Fides Solutions : déploiement et supervision</h3>
+          <div class="role">Alternance, depuis novembre 2026</div>
+        </div>
+      </div>
+      <div class="project-summary" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr));">
+        <div class="project-highlight">
+          <h4>Agent MDM par GPO</h4>
+          <p>Objectif : installer l'agent sur les postes du domaine sans passer sur chaque machine. J'ai créé la GPO, avec un script PowerShell lancé en tâche immédiate et un filtrage par groupe de sécurité, puis testé sur des postes pilotes.</p>
+        </div>
+        <div class="project-highlight">
+          <h4>Wazuh</h4>
+          <p>En charge de la mise à jour de la plateforme de supervision sécurité, serveur et agents.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="project reveal" id="corelia" style="margin-bottom:26px;">
+      <div class="project-head">
+        <div>
+          <h3>CORELIA : segmentation et continuité de service</h3>
+          <div class="role">Alternance, septembre 2024 à septembre 2025</div>
+        </div>
+      </div>
+      <div class="project-summary" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr));">
+        <div class="project-highlight">
+          <h4>Segmentation pour un client du secteur santé</h4>
+          <p>Isoler deux environnements serveurs (test et dev) du VPN client. Création de VLAN dédiés sur un VDOM FortiGate distinct, trunks sur les switchs Aruba HPE, règles de filtrage unidirectionnelles. Isolation vérifiée après déploiement.</p>
+        </div>
+        <div class="project-highlight">
+          <h4>Redondance cœur de réseau (IRF)</h4>
+          <p>Mise en stack de switchs cœur de réseau pour les piloter comme un seul équipement logique et garder le service en cas de panne matérielle.</p>
+        </div>
+      </div>
+    </div>
+
     <div class="project reveal">
       <div class="project-head">
         <div>
@@ -91,6 +129,15 @@
           <p>Rsyslog, FortiGate, Linux, vérification réseau, analyse de logs et contrôle du port 514.</p>
         </div>
       </div>
+
+            <div class="project-highlight" style="margin-top:14px;">
+        <h4>Dépannage</h4>
+        <p>Au premier test, rien n'arrivait. J'ai vérifié la connectivité (ping), puis l'écoute du port 514 (netstat), et le blocage venait du pare-feu local (ufw). Port ouvert, logs reçus.</p>
+      </div>
+      <details style="margin-top:14px; position:relative;">
+        <summary style="cursor:pointer; font-size:12.5px; color:var(--teal);">→ voir la configuration Rsyslog</summary>
+        <img src="config-rsyslog.png" alt="Modules imudp et imtcp activés sur le port 514" style="width:100%; max-width:420px; margin-top:12px; border-radius:6px; display:block;">
+      </details>
 
       <div class="stack-row">
         <span class="stack-pill">Rsyslog</span>
@@ -144,8 +191,8 @@
 <footer>
   <div class="wrap">
     <div class="sec-tag" style="background:rgba(201,122,59,0.12); color:#C97A3B;">contact</div>
-    <h2 style="margin-top:14px;">Parlons de votre prochaine alternance.</h2>
-    <p class="lede">Disponible pour un rythme 3 semaines entreprise / 1 semaine école à partir de septembre 2026.</p>
+    <h2 style="margin-top:14px;">Restons en contact.</h2>
+    <p class="lede">Alternant chez Fides Solutions jusqu'en novembre 2027. Basé à Paris, permis B.</p>
     <div class="contact-row">
       <a class="contact-pill" href="mailto:abdallahnasr162@gmail.com">abdallahnasr162@gmail.com</a>
       <a class="contact-pill" href="tel:0660326772">06 60 32 67 72</a>
