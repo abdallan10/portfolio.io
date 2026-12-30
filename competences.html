@@ -8,6 +8,22 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<style>
+.sk-grid{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px;}
+.sk{background:var(--ink); color:var(--text-on-ink); border-radius:10px; padding:26px 22px; border-top:3px solid var(--teal); box-shadow:0 18px 36px -24px rgba(0,0,0,0.6);}
+.sk:nth-child(even){border-top-color:var(--copper);}
+.sk-head{display:flex; gap:14px; align-items:center; padding-bottom:18px; border-bottom:1px solid var(--ink-line);}
+.sk-ic{display:flex; align-items:center; justify-content:center; width:42px; height:42px; flex:none; border-radius:8px; color:var(--teal); background:rgba(62,143,143,0.14);}
+.sk:nth-child(even) .sk-ic{color:var(--copper); background:rgba(201,122,59,0.14);}
+.sk h4{margin:0; font-size:1.05rem; font-weight:600;}
+.sk p{margin:2px 0 0; font-size:12.5px; color:var(--text-on-ink-muted);}
+.sk-chips{display:flex; flex-wrap:wrap; gap:8px; margin-top:18px;}
+.sk-chips span{font-size:13px; padding:5px 11px; border-radius:20px; background:rgba(255,255,255,0.06); border:1px solid var(--ink-line);}
+.sk-lang{display:flex; flex-wrap:wrap; gap:28px; align-items:center; margin-top:18px; background:var(--paper-card); border:1px solid var(--paper-line); border-radius:10px; padding:18px 24px; font-size:14px;}
+.sk-lang h4{margin:0; font-size:1rem;}
+@media (max-width:900px){ .sk-grid{grid-template-columns:repeat(2,minmax(0,1fr));} }
+@media (max-width:600px){ .sk-grid{grid-template-columns:1fr;} }
+</style>
 </head>
 <body>
 
@@ -42,46 +58,33 @@
 <main>
 <section>
   <div class="wrap">
-    <div class="skills-grid reveal">
-      <div class="skill-card">
-        <h4>Réseau &amp; sécurité</h4>
-        <ul>
-          <li>VLAN / LAN (Cisco, Aruba)</li>
-          <li>Fortinet / FortiGate</li>
-          <li>Stormshield, Pfsense</li>
-          <li>QRadar (SIEM)</li>
-          <li>Active Directory, DHCP</li>
-        </ul>
+    <div class="sk-grid reveal">
+      <div class="sk">
+        <div class="sk-head"><span class="sk-ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="1.5"/><rect x="3" y="13" width="18" height="7" rx="1.5"/><path d="M7 7.5h.01M7 16.5h.01"/></svg></span><div><h4>Systèmes</h4><p>Serveurs et annuaire</p></div></div>
+        <div class="sk-chips"><span>Active Directory</span><span>GPO</span><span>Windows Server</span><span>Linux</span><span>DHCP</span><span>VMware vSphere</span><span>VirtualBox</span></div>
       </div>
-      <div class="skill-card">
-        <h4>Systèmes &amp; cloud</h4>
-        <ul>
-          <li>Linux, Windows Server</li>
-          <li>VMware, VMware vSphere</li>
-          <li>VirtualBox, Packet Tracer</li>
-          <li>Azure, AWS</li>
-          <li>Ansible</li>
-        </ul>
+      <div class="sk">
+        <div class="sk-head"><span class="sk-ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M6 16v-4h12v4"/></svg></span><div><h4>Réseau</h4><p>Switching et adressage</p></div></div>
+        <div class="sk-chips"><span>VLAN / LAN</span><span>Cisco</span><span>Aruba HPE</span><span>Stack IRF</span><span>IPAM</span><span>Syslog</span><span>Packet Tracer</span></div>
       </div>
-      <div class="skill-card">
-        <h4>Scripts &amp; outils</h4>
-        <ul>
-          <li>Python, PowerShell</li>
-          <li>GLPI, Cockpit</li>
-          <li>IPAM</li>
-          <li>Supervision réseau</li>
-        </ul>
+      <div class="sk">
+        <div class="sk-head"><span class="sk-ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.2 7.8-8 9-4.8-1.2-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><div><h4>Sécurité</h4><p>Postes, pare-feu et filtrage</p></div></div>
+        <div class="sk-chips"><span>Acronis EDR</span><span>FortiGate</span><span>VDOM</span><span>Règles de filtrage</span><span>Stormshield</span><span>pfSense</span></div>
       </div>
-      <div class="skill-card">
-        <h4>Langues &amp; méthode</h4>
-        <ul>
-          <li>Français — natif</li>
-          <li>Arabe, Anglais</li>
-          <li>Rigueur, autonomie, organisation</li>
-          <li>Travail en équipe, adaptabilité</li>
-        </ul>
+      <div class="sk">
+        <div class="sk-head"><span class="sk-ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></span><div><h4>Supervision</h4><p>Alertes et journaux</p></div></div>
+        <div class="sk-chips"><span>Wazuh</span><span>QRadar</span><span>Analyse d'alertes</span><span>Corrélation de logs</span><span>Supervision réseau</span></div>
+      </div>
+      <div class="sk">
+        <div class="sk-head"><span class="sk-ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6.5a4 4 0 0 0-5.3 5.3L3 18l3 3 6.2-6.2a4 4 0 0 0 5.3-5.3l-2.8 2.8-3-3z"/></svg></span><div><h4>Exploitation</h4><p>Support et maintien en service</p></div></div>
+        <div class="sk-chips"><span>Tickets N1/N2</span><span>GLPI</span><span>Cockpit</span><span>Agent MDM</span><span>Sauvegarde Acronis</span><span>Déploiement de postes</span></div>
+      </div>
+      <div class="sk">
+        <div class="sk-head"><span class="sk-ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8l-5 4 5 4M16 8l5 4-5 4M14 5l-4 14"/></svg></span><div><h4>Automatisation et cloud</h4><p>Scripts, conteneurs, CI</p></div></div>
+        <div class="sk-chips"><span>PowerShell</span><span>Python</span><span>Ansible</span><span>Docker</span><span>GitHub Actions</span><span>GitLab CI</span><span>Azure</span><span>AWS</span></div>
       </div>
     </div>
+    <div class="sk-lang reveal"><h4>Langues</h4><span><b>Français</b> natif</span><span><b>Arabe</b></span><span><b>Anglais</b></span></div>
   </div>
 </section>
 </main>
