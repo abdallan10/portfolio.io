@@ -334,3 +334,53 @@ footer .lede{color:var(--text-on-ink-muted); margin-top:14px; max-width:50ch;}
 
 .reveal{opacity:0; transform:translateY(14px); transition:opacity .6s ease, transform .6s ease;}
 .reveal.in{opacity:1; transform:translateY(0);}
+
+/* ---------- animations ---------- */
+@media (prefers-reduced-motion: no-preference){
+  @keyframes monte{from{opacity:0; transform:translateY(18px);} to{opacity:1; transform:none;}}
+  @keyframes glisse{from{opacity:0; transform:translateX(24px);} to{opacity:1; transform:none;}}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(201,122,59,0.65);} 100%{box-shadow:0 0 0 12px rgba(201,122,59,0);}}
+  @keyframes halo{from{transform:translate(-8%,-6%);} to{transform:translate(12%,10%);}}
+
+  .hero .eyebrow, .hero h1, .hero p.lede, .hero-actions, .hero-strip, .page-head .eyebrow, .page-head h1, .page-head p{animation:monte .7s ease both;}
+  .hero h1, .page-head h1{animation-delay:.12s;}
+  .hero p.lede, .page-head p{animation-delay:.24s;}
+  .hero-actions{animation-delay:.36s;}
+  .hero-strip{animation-delay:.5s;}
+
+  .hero .term{animation:glisse .7s ease .25s both;}
+  .hero .term a{animation:glisse .5s ease both;}
+  .hero .term a:nth-of-type(1){animation-delay:.55s;}
+  .hero .term a:nth-of-type(2){animation-delay:.8s;}
+  .hero .term a:nth-of-type(3){animation-delay:1.05s;}
+  .hero .term a:nth-of-type(4){animation-delay:1.3s;}
+  .hero .term a:first-of-type > span:first-child{animation:pulse 1.8s ease-out infinite;}
+
+  header.hero, .page-head{position:relative; overflow:hidden;}
+  header.hero::before, .page-head::before{content:""; position:absolute; width:520px; height:520px; left:20%; top:-200px; border-radius:50%; background:radial-gradient(circle, rgba(62,143,143,0.22), transparent 65%); animation:halo 9s ease-in-out infinite alternate; pointer-events:none;}
+  header.hero > .wrap, .page-head > .wrap{position:relative;}
+
+  .quick-card, .skill-card, .stage-card, .sk, .lv-row, .project-highlight{transition:transform .2s ease, box-shadow .2s ease;}
+  .quick-card:hover, .stage-card:hover, .sk:hover, .project-highlight:hover{transform:translateY(-4px); box-shadow:0 18px 30px -18px rgba(0,0,0,0.45);}
+
+  .lv-bar i.on{transform-origin:left; animation:jauge .8s ease both;}
+  @keyframes jauge{from{transform:scaleX(0);} to{transform:scaleX(1);}}
+}
+
+/* apparition au defilement, sur toutes les pages */
+@media (prefers-reduced-motion: no-preference){
+  .anim:not(.vu){opacity:0;}
+  .anim.vu{animation:monte .65s cubic-bezier(.2,.7,.3,1) backwards;}
+  li.anim.vu, .tl-item.anim.vu, .lv-row.anim.vu{animation-name:glisse;}
+  .progress{position:fixed; top:0; left:0; height:3px; width:100%; transform-origin:left; transform:scaleX(0); background:linear-gradient(90deg,#3E8F8F,#C97A3B); z-index:100;}
+  .nav-links a{position:relative;}
+  .nav-links a::after{content:""; position:absolute; left:12px; right:12px; bottom:3px; height:2px; background:var(--copper); transform:scaleX(0); transition:transform .25s ease;}
+  .nav-links a:hover::after, .nav-links a.active::after{transform:scaleX(1);}
+  .eyebrow::before{animation:trait .9s ease .3s both;}
+  @keyframes trait{from{width:0;} to{width:22px;}}
+  .tl-item::before{animation:pulse 2.2s ease-out infinite;}
+  .exp-card{transition:border-color .2s ease, box-shadow .2s ease;}
+  .exp-card:hover{border-color:var(--teal); box-shadow:0 18px 34px -22px rgba(0,0,0,0.4);}
+  .btn, .contact-pill{transition:transform .2s ease, border-color .2s ease, color .2s ease, background .2s ease;}
+  .contact-pill:hover{transform:translateY(-3px);}
+}

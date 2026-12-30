@@ -8,6 +8,33 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<style>
+.fm-line{position:relative; display:flex; flex-direction:column; gap:26px;}
+.fm-line::before{content:""; position:absolute; left:50%; top:0; bottom:0; width:3px; margin-left:-1.5px; background:linear-gradient(var(--copper),var(--teal)); transform-origin:top;}
+.fm{position:relative; display:grid; grid-template-columns:1fr 1fr; column-gap:96px;}
+.fm-dot{position:absolute; left:50%; top:50%; width:52px; height:52px; margin:-26px 0 0 -26px; border-radius:50%; display:flex; align-items:center; justify-content:center; background:var(--ink); color:var(--text-on-ink); border:2px solid var(--teal); font-family:'IBM Plex Mono', monospace; font-size:11px; z-index:1;}
+.fm-card{grid-column:1; background:var(--ink); color:var(--text-on-ink); border-radius:12px; padding:24px 26px; border-top:3px solid var(--teal); transition:transform .2s ease, box-shadow .2s ease;}
+.fm:nth-child(even) .fm-card{grid-column:2;}
+.fm-card:hover{transform:translateY(-4px); box-shadow:0 20px 34px -20px rgba(0,0,0,0.55);}
+.fm-year{font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--teal); text-transform:uppercase; letter-spacing:0.1em;}
+.fm-card h3{margin:8px 0 4px; font-size:1.2rem; font-weight:600;}
+.fm-card p{margin:0; font-size:14px; color:var(--text-on-ink-muted);}
+.fm-tag{display:inline-block; margin-top:12px; font-family:'IBM Plex Mono', monospace; font-size:11px; color:var(--copper); border:1px solid var(--copper-dim); border-radius:20px; padding:3px 10px;}
+.fm.now .fm-dot, .fm.now .fm-card{border-color:var(--copper);}
+.fm.now .fm-year{color:var(--copper);}
+@media (prefers-reduced-motion: no-preference){
+  .fm-line.in::before{animation:descend 1.4s ease both;}
+  @keyframes descend{from{transform:scaleY(0);} to{transform:scaleY(1);}}
+  .fm.anim.vu{animation-duration:.8s;}
+  .fm.now .fm-dot{animation:pulse 1.8s ease-out infinite;}
+}
+@media (max-width:760px){
+  .fm-line::before{left:26px;}
+  .fm{grid-template-columns:1fr; padding-left:72px;}
+  .fm-dot{left:26px;}
+  .fm-card, .fm:nth-child(even) .fm-card{grid-column:1;}
+}
+</style>
 </head>
 <body>
 
@@ -36,33 +63,47 @@
   <div class="wrap">
     <div class="eyebrow">Parcours académique</div>
     <h1>De la filière numérique au Mastère Cybersécurité.</h1>
-    <p>Un parcours technique continu depuis le lycée, en alternance depuis le BACHELOR.</p>
+    <p>Un parcours technique continu depuis le lycée, en alternance depuis le Bachelor.</p>
   </div>
 </div>
 
 <main>
 <section>
   <div class="wrap">
-    <div class="timeline reveal">
-      <div class="tl-item">
-        <div class="yr">En cours</div>
-        <h4>Mastère Cybersécurité</h4>
-        <div class="school">Sup de Vinci, Paris, en alternance</div>
+    <div class="fm-line reveal">
+      <div class="fm now">
+        <span class="fm-dot">Bac+5</span>
+        <div class="fm-card">
+          <span class="fm-year">En cours</span>
+          <h3>Mastère Cybersécurité</h3>
+          <p>Sup de Vinci, Paris</p>
+          <span class="fm-tag">En alternance chez Fides Solutions</span>
+        </div>
       </div>
-      <div class="tl-item">
-        <div class="yr">2025</div>
-        <h4>Bachelor Système Réseau et Cloud</h4>
-        <div class="school">Sup de Vinci</div>
+      <div class="fm">
+        <span class="fm-dot">Bac+3</span>
+        <div class="fm-card">
+          <span class="fm-year">2025</span>
+          <h3>Bachelor Système Réseau et Cloud</h3>
+          <p>Sup de Vinci</p>
+          <span class="fm-tag">En alternance</span>
+        </div>
       </div>
-      <div class="tl-item">
-        <div class="yr">2024</div>
-        <h4>BTS SIO, option SISR</h4>
-        <div class="school">École Nationale de Commerce, Paris 17e</div>
+      <div class="fm">
+        <span class="fm-dot">Bac+2</span>
+        <div class="fm-card">
+          <span class="fm-year">2024</span>
+          <h3>BTS SIO, option SISR</h3>
+          <p>École Nationale de Commerce, Paris 17e</p>
+        </div>
       </div>
-      <div class="tl-item">
-        <div class="yr">2022</div>
-        <h4>Baccalauréat Professionnel Systèmes Numériques, option RISC</h4>
-        <div class="school">Lycée Gustave Ferrié, Paris 10e</div>
+      <div class="fm">
+        <span class="fm-dot">Bac</span>
+        <div class="fm-card">
+          <span class="fm-year">2022</span>
+          <h3>Bac Pro Systèmes Numériques, option RISC</h3>
+          <p>Lycée Gustave Ferrié, Paris 10e</p>
+        </div>
       </div>
     </div>
   </div>
