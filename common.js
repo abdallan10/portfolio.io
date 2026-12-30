@@ -35,3 +35,23 @@ document.addEventListener('DOMContentLoaded', () => {
   addEventListener('scroll', avance, { passive: true });
   avance();
 });
+
+// menu mobile
+document.addEventListener('DOMContentLoaded', () => {
+  const liens = document.querySelector('.nav-links');
+  if (!liens) return;
+  const bouton = document.createElement('button');
+  bouton.type = 'button';
+  bouton.className = 'burger';
+  bouton.setAttribute('aria-label', 'Menu');
+  bouton.setAttribute('aria-expanded', 'false');
+  bouton.innerHTML = '<span></span><span></span><span></span>';
+  liens.before(bouton);
+  const ouvrir = (oui) => {
+    liens.classList.toggle('open', oui);
+    bouton.setAttribute('aria-expanded', String(oui));
+  };
+  bouton.addEventListener('click', () => ouvrir(!liens.classList.contains('open')));
+  document.addEventListener('click', (e) => { if (!e.target.closest('nav')) ouvrir(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') ouvrir(false); });
+});
